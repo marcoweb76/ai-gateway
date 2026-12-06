@@ -22,7 +22,6 @@ A resilient, asynchronous Python gateway designed to route LLM requests across m
 
 ## Project Structure & Async Lab
 
-```text
 src/ai_gateway/
 ├── config.py           # Pydantic v2 gateway configuration
 ├── async_lab.py        # Sequential vs. concurrent event loop benchmark
