@@ -20,6 +20,16 @@ A resilient, asynchronous Python gateway designed to route LLM requests across m
    git clone https://github.com/<your-username>/ai-gateway.git
    cd ai-gateway
 
+## Project Structure & Async Lab
+
+```text
+src/ai_gateway/
+├── config.py           # Pydantic v2 gateway configuration
+├── async_lab.py        # Sequential vs. concurrent event loop benchmark
+└── providers/
+    ├── base.py         # Abstract LLM provider contract & schemas
+    └── mock.py         # Simulated async provider for zero-cost testing
+
 ## Code Quality & Static Analysis
 
 This repository enforces strict static typing and automated code formatting to ensure production reliability:
