@@ -1,0 +1,21 @@
+# Multi-Provider Async AI Gateway
+
+A resilient, asynchronous Python gateway designed to route LLM requests across multiple providers (OpenAI, Anthropic, and Google Gemini) with streaming support, strict schema validation, and automatic fallback mechanisms.
+
+## Tech Stack
+
+- **Python 3.12** with strict type hints
+- **uv** for fast dependency management and deterministic lockfiles
+- **HTTPX** for asynchronous connection pooling
+- **Pydantic v2** for structured data contracts and configuration validation
+
+## Prerequisites
+
+- [uv](https://docs.astral.sh/uv/) installed on your system
+
+## Setup & Installation
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/<your-username>/ai-gateway.git
+   cd ai-gateway
