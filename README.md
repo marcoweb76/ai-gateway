@@ -19,3 +19,17 @@ A resilient, asynchronous Python gateway designed to route LLM requests across m
    ```bash
    git clone https://github.com/<your-username>/ai-gateway.git
    cd ai-gateway
+
+## Code Quality & Static Analysis
+
+This repository enforces strict static typing and automated code formatting to ensure production reliability:
+
+- **Ruff** for fast linting, import sorting, and code formatting
+- **MyPy (`--strict`)** for static type checking across all source modules
+
+Run quality checks locally before committing:
+
+```bash
+uv run ruff check .
+uv run ruff format --check .
+uv run mypy src
