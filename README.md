@@ -20,17 +20,19 @@ A resilient, asynchronous Python gateway designed to route LLM requests across m
    git clone https://github.com/<your-username>/ai-gateway.git
    cd ai-gateway
 
-## Project Structure & Async Lab
+## Project Structure & Async Labs
 
 - `src/ai_gateway/config.py` — Pydantic v2 gateway configuration
 - `src/ai_gateway/async_lab.py` — Sequential vs. concurrent event loop benchmark
+- `src/ai_gateway/concurrency_lab.py` — Concurrent fan-out with `asyncio.gather` and `asyncio.TaskGroup`
 - `src/ai_gateway/providers/base.py` — Abstract LLM provider contract & schemas
-- `src/ai_gateway/providers/mock.py` — Simulated async provider for zero-cost testing
+- `src/ai_gateway/providers/mock.py` — Simulated async provider with optional failure injection for zero-cost testing
 
-Run the concurrency comparison lab:
+Run the concurrency labs:
 
 ```bash
 uv run python -m ai_gateway.async_lab
+uv run python -m ai_gateway.concurrency_lab
 ```
 
 ## Code Quality & Static Analysis
@@ -46,3 +48,4 @@ Run quality checks locally before committing:
 uv run ruff check .
 uv run ruff format --check .
 uv run mypy src
+```
