@@ -5,11 +5,17 @@ from ai_gateway.providers.base import BaseLLMProvider, LLMRequest, LLMResponse
 
 
 class MockLLMProvider(BaseLLMProvider):
-    """Simulated async provider to demonstrate event loop and coroutines."""
+    """Simulated async provider to demonstrate event loop, concurrency, and failures."""
 
-    def __init__(self, name: str = "mock-llm", latency_seconds: float = 1.5) -> None:
+    def __init__(
+        self,
+        name: str = "mock-llm",
+        latency_seconds: float = 1.5,
+        should_fail: bool = False,
+    ) -> None:
         self._name = name
         self._latency = latency_seconds
+        self._should_fail = should_fail
 
     @property
     def provider_name(self) -> str:
@@ -17,10 +23,14 @@ class MockLLMProvider(BaseLLMProvider):
 
     async def generate(self, request: LLMRequest) -> LLMResponse:
         print(f"[{self._name}] Sending prompt: '{request.prompt[:25]}...'")
-        # Simulates non-blocking network I/O (yields control back to the event loop)
         await asyncio.sleep(self._latency)
-        print(f"[{self._name}] Response received after {self._latency}s")
 
+        if self._should_fail:
+            raise RuntimeError(
+                f"Provider '{self._name}' failed with simulated 503 error"
+            )
+
+        print(f"[{self._name}] Response received after {self._latency}s")
         return LLMResponse(
             content=f"Simulated answer to: {request.prompt}",
             provider=self._name,
